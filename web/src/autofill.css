@@ -1,0 +1,19 @@
+.autofill-card { margin-block: 14px; }
+.autofill-card .operation-header { margin: 0; }
+.autofill-card .operation-header div { min-width: 0; flex: 1; }
+.autofill-card .operation-header h2, .autofill-card p { margin: 0; }
+.autofill-card p { color: var(--muted); }
+.autofill-manager, .autofill-editor { display: grid; gap: 12px; margin-top: 14px; }
+.autofill-preset-list { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.autofill-preset-list button { overflow-wrap: anywhere; max-width: 100%; }
+.autofill-preset-list button[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.autofill-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.autofill-field { display: grid; gap: 4px; min-width: 0; }
+.autofill-field input { width: 100%; min-width: 0; }
+.autofill-preset-label { width: min(100%, 360px); }
+.autofill-editor .desktop-actions button, .autofill-manager .desktop-actions button { display: inline-flex; align-items: center; gap: 6px; }
+.autofill-delete { display: grid; gap: 8px; }
+.autofill-notice:empty { display: none; }
+@media (max-width: 550px) {
+  .autofill-card .operation-header { flex-wrap: wrap; }
+}

@@ -1,0 +1,61 @@
+name: Windows release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check whether the version already has published assets
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $existing = gh release view "$env:GITHUB_REF_NAME" --repo "$env:GITHUB_REPOSITORY" --json isDraft,assets 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            $release = $existing | ConvertFrom-Json
+            $missing = @('WritingAssistant-Setup.exe', 'WritingAssistant-Setup.exe.blockmap', 'latest.yml') | Where-Object { $_ -notin $release.assets.name }
+            if (!$release.isDraft -and !$missing) { 'published=true' >> $env:GITHUB_OUTPUT }
+          }
+          exit 0
+      - uses: actions/checkout@v4
+        if: steps.release.outputs.published != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.release.outputs.published != 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+            web/package-lock.json
+            extension/package-lock.json
+      - name: Verify tag and package version
+        if: steps.release.outputs.published != 'true'
+        run: >-
+          node -e "const tag = process.env.GITHUB_REF_NAME;
+          if (tag !== 'v' + require('./desktop/package.json').version) process.exit(1)"
+      - name: Install locked dependencies
+        if: steps.release.outputs.published != 'true'
+        run: |
+          npm ci
+          npm --prefix web ci
+          npm --prefix extension ci
+          npm --prefix desktop ci
+      - name: Check and package the public build
+        if: steps.release.outputs.published != 'true'
+        run: |
+          npm --prefix desktop test
+          npm run dist
+          if (!(Test-Path 'desktop/dist/latest.yml')) { throw 'Missing update manifest' }
+      - name: Publish installer and update metadata
+        if: steps.release.outputs.published != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" --verify-tag --generate-notes --title "Avid $env:GITHUB_REF_NAME" desktop/dist/WritingAssistant-Setup.exe desktop/dist/WritingAssistant-Setup.exe.blockmap desktop/dist/latest.yml

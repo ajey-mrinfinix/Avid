@@ -1,0 +1,38 @@
+.workspace .document-tools {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-block: 7px;
+}
+.document-format { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 2px; }
+.document-format .icon-button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-text); }
+.document-tools .save-state { margin-inline-start: auto; white-space: nowrap; }
+.document-style { position: relative; display: inline-grid; align-items: center; margin-inline-end: 5px; }
+.document-style select {
+  appearance: none;
+  padding: 5px 25px 5px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .8rem;
+}
+.document-style svg { position: absolute; inset-inline-end: 7px; pointer-events: none; color: var(--muted); }
+.workspace .document-upload { border-color: color-mix(in srgb, var(--accent) 35%, var(--edge)); color: var(--accent-text); }
+.document-card .tiptap :is(h1, h2, h3, h4, h5, h6) {
+  margin: .85em 0 .25em;
+  line-height: 1.25;
+  font-family: 'DM Sans Variable', 'Segoe UI', sans-serif;
+}
+.document-card .tiptap h1 { font-size: 1.8em; }
+.document-card .tiptap h2 { font-size: 1.45em; }
+.document-card .tiptap h3 { font-size: 1.22em; }
+.tiptap :is(ol, ul) { margin-block: .35em; padding-inline-start: 1.65em; }
+.tiptap blockquote { margin: .6em 0; padding-inline-start: .9em; border-inline-start: 3px solid var(--accent); color: var(--muted); }
+.tiptap pre { overflow: auto; padding: .7em; border-radius: 8px; background: var(--raised); }
+.tiptap a { color: var(--accent-text); }
+.tiptap .tableWrapper { overflow-x: auto; }
+.tiptap table { max-width: 100%; border-collapse: collapse; margin-block: .7em; }
+.tiptap :is(th, td) { min-width: 3ch; padding: .25em .55em; border: 1px solid var(--edge); text-align: start; vertical-align: top; }
+.tiptap th { background: var(--raised); font-weight: 700; }
+[data-motion='full'] .document-format .icon-button { transition: background-color 160ms ease, color 160ms ease; }

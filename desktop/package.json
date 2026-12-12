@@ -1,0 +1,121 @@
+{
+  "name": "avid-desktop",
+  "productName": "Avid Writing Assistant",
+  "version": "1.7.0",
+  "description": "A local writing assistant for Windows",
+  "author": "Avid",
+  "private": true,
+  "type": "commonjs",
+  "main": "compiled/main.js",
+  "scripts": {
+    "assets": "node build/assets.mjs",
+    "intro:score": "node --experimental-strip-types build/intro-score.mjs",
+    "prebuild": "npm run assets",
+    "build": "tsc -p tsconfig.json && npm --prefix ../web run build",
+    "start": "electron .",
+    "test": "npm run build && node --test compiled/test/*.test.js",
+    "dist": "npm run build && node build/package.cjs"
+  },
+  "build": {
+    "appId": "local.avid.writingassistant",
+    "artifactName": "WritingAssistant-Setup.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/ajey-mrinfinix/Avid/releases/latest/download"
+    },
+    "files": [
+      "compiled/*.js",
+      "package.json",
+      "build/icon.png"
+    ],
+    "asarUnpack": [
+      "node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "../electron/resources",
+        "to": "brand",
+        "filter": ["app-icon.png", "tray/**"]
+      },
+      {
+        "from": "assets.json",
+        "to": "desktop-assets.json"
+      },
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "../backend/app",
+        "to": "backend/app",
+        "filter": [
+          "**/*.py"
+        ]
+      },
+      {
+        "from": "../backend",
+        "to": "backend",
+        "filter": [
+          "requirements.txt",
+          "requirements-gec.txt",
+          "requirements-style.txt"
+        ]
+      },
+      {
+        "from": "../extension/dist",
+        "to": "extension"
+      },
+      {
+        "from": "../word-addin",
+        "to": "word-addin",
+        "filter": [
+          "manifest.xml",
+          "package.json",
+          "package-lock.json",
+          "server.mjs",
+          "launch.ps1",
+          "public/**"
+        ]
+      },
+      {
+        "from": "../extension/static/icons",
+        "to": "extension/static/icons"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerSidebar": "../electron/resources/installerSidebar.bmp",
+      "installerHeader": "../electron/resources/installerHeader.bmp",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/uninstall.nsh"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11",
+    "extract-zip": "2.0.1",
+    "office-addin-dev-certs": "3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "png-to-ico": "3.0.1",
+    "sharp": "0.34.5",
+    "typescript": "7.0.2"
+  }
+}

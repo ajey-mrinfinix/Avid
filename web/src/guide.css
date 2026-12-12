@@ -1,0 +1,60 @@
+.avid-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 14px clamp(14px, 3vw, 32px) 0;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .875rem;
+}
+.desktop-wizard .avid-guide { margin: 12px 0; }
+.avid-guide-label, .avid-guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.avid-guide-label svg { color: var(--accent-text); }
+.avid-guide-label span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.avid-guide-copy { flex: 1 1 265px; }
+.avid-guide-copy p { margin: 3px 0 0; color: var(--muted); }
+.avid-guide-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--raised);
+}
+.avid-guide-actions button:hover { border-color: var(--accent); }
+.avid-guide-target { outline: 2px solid var(--accent); outline-offset: 4px; scroll-margin: 75px 10px 24px; }
+.desktop-help-menu .desktop-help-popover {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  display: grid;
+  min-width: 165px;
+  padding: 4px;
+  gap: 0;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--titlebar);
+}
+.desktop-help-menu .desktop-help-popover button { position: static; width: 100%; min-width: 0; border: 0; }
+.about-page { display: grid; gap: 16px; max-width: 1130px; }
+.about-hero { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.about-hero .desktop-mark { width: 54px; height: 54px; margin: 0; flex: none; }
+.about-hero h1 { margin: 0; }
+.about-hero p { margin: 4px 0; }
+.about-hero > .desktop-actions { margin: 0 0 0 auto; }
+.about-version { font-size: .9rem; color: var(--muted); }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.about-page h2 { display: flex; align-items: center; gap: 9px; }
+.about-page h2 svg { color: var(--accent-text); }
+.about-page button { display: inline-flex; align-items: center; gap: 7px; }
+.about-shortcuts div { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+.about-shortcuts dd { margin: 0; }

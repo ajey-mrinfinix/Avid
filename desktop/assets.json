@@ -1,0 +1,76 @@
+{
+  "spacy": {
+    "url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+    "file": "en_core_web_sm-3.8.0-py3-none-any.whl",
+    "bytes": 12806118
+  },
+  "models": [
+    {
+      "url": "https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion/resolve/98864ce5bb9cb58a41e882e62f1d8e55173b5ac6/config.json",
+      "sha256": "94ada6edc7896513a548ec57f28f8ef941ca9a07b32685d407169d654549732d",
+      "file": "distilbert-emotion/config.json",
+      "bytes": 768
+    },
+    {
+      "url": "https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion/resolve/98864ce5bb9cb58a41e882e62f1d8e55173b5ac6/model.safetensors",
+      "sha256": "a2e46512c3fe95064cc92cd00d7c52a96be25ac6d753ee736e93438f8aa6a09e",
+      "file": "distilbert-emotion/model.safetensors",
+      "bytes": 267844872
+    },
+    {
+      "url": "https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion/resolve/98864ce5bb9cb58a41e882e62f1d8e55173b5ac6/special_tokens_map.json",
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+      "file": "distilbert-emotion/special_tokens_map.json",
+      "bytes": 112
+    },
+    {
+      "url": "https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion/resolve/98864ce5bb9cb58a41e882e62f1d8e55173b5ac6/tokenizer_config.json",
+      "sha256": "87fab29eb94840215d6b277994841550362ceff337f16bbf44e9af30fd2fb62d",
+      "file": "distilbert-emotion/tokenizer_config.json",
+      "bytes": 291
+    },
+    {
+      "url": "https://huggingface.co/bhadresh-savani/distilbert-base-uncased-emotion/resolve/98864ce5bb9cb58a41e882e62f1d8e55173b5ac6/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "file": "distilbert-emotion/vocab.txt",
+      "bytes": 231508
+    },
+    {
+      "url": "https://huggingface.co/vennify/t5-base-grammar-correction/resolve/9e4a09d21dca1072a69302df9261289d03c3ed78/config.json",
+      "sha256": "3c262def80234f5f8aa3cff4f65586966352570fbb3b3041fc8f3c56f2dfce1a",
+      "file": "t5-base-grammar-correction/config.json",
+      "bytes": 1416
+    },
+    {
+      "url": "https://huggingface.co/vennify/t5-base-grammar-correction/resolve/9e4a09d21dca1072a69302df9261289d03c3ed78/pytorch_model.bin",
+      "sha256": "10deee9a53b5c6d0f47f102c04d756a208a740cd6e00347715ff732b1ec01715",
+      "file": "t5-base-grammar-correction/pytorch_model.bin",
+      "bytes": 891730879
+    },
+    {
+      "url": "https://huggingface.co/vennify/t5-base-grammar-correction/resolve/9e4a09d21dca1072a69302df9261289d03c3ed78/special_tokens_map.json",
+      "sha256": "4720c0fddbe4c5991334f85ad7073d9bd0a294a8ba4641a2f8dab614ca825949",
+      "file": "t5-base-grammar-correction/special_tokens_map.json",
+      "bytes": 1786
+    },
+    {
+      "url": "https://huggingface.co/vennify/t5-base-grammar-correction/resolve/9e4a09d21dca1072a69302df9261289d03c3ed78/spiece.model",
+      "sha256": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "file": "t5-base-grammar-correction/spiece.model",
+      "bytes": 791656
+    },
+    {
+      "url": "https://huggingface.co/vennify/t5-base-grammar-correction/resolve/9e4a09d21dca1072a69302df9261289d03c3ed78/tokenizer_config.json",
+      "sha256": "6973652f30c2c8359a70d8fe41f9af4f13b3225d9520dbecfe0b7f0c69f997f3",
+      "file": "t5-base-grammar-correction/tokenizer_config.json",
+      "bytes": 1923
+    },
+    {
+      "url": "https://huggingface.co/vennify/t5-base-grammar-correction/resolve/9e4a09d21dca1072a69302df9261289d03c3ed78/tokenizer.json",
+      "sha256": "e674760d8508651cb817ccf12bd2f33336b35bc657f7cb34bf971a8f442a8136",
+      "file": "t5-base-grammar-correction/tokenizer.json",
+      "bytes": 1387438
+    }
+  ]
+}

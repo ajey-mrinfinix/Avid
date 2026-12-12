@@ -1,0 +1,47 @@
+.extensions-page .desktop-card { margin: 14px 0; }
+.extension-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.extension-heading h2 { margin: 0; flex: 1; }
+.extension-heading > svg { color: var(--accent-text); }
+.extension-heading > code { flex: 1; }
+.extension-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 20px; background: var(--raised); color: var(--muted); font-size: .78rem; }
+.extension-chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--asset-warning); }
+.extension-chip[data-ready='true']::before { background: var(--asset-success); animation: extension-ready .24s ease-out; }
+.extension-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 10px; }
+.extension-card { display: grid; align-content: start; gap: 8px; }
+.extension-card details { font-size: .86rem; }
+.extension-cards fieldset { min-width: 0; border: 1px solid var(--edge); border-radius: 10px; }
+.extension-menu summary { color: var(--muted); cursor: pointer; }
+.extension-menu[open] { display: grid; gap: 6px; }
+.extension-sites { width: 100%; border-collapse: collapse; text-align: start; }
+.extension-sites :is(th, td) { border-bottom: 1px solid var(--edge); padding: 6px; overflow-wrap: anywhere; }
+.extension-dialog { width: min(590px, calc(100vw - 30px)); max-height: 90vh; overflow: auto; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--edge); border-radius: 15px; padding: 18px; }
+.extension-dialog::backdrop { background: #080d22aa; }
+.extension-dialog button { margin: 3px; }
+.extension-dialog .extension-heading { margin-bottom: 14px; }
+.extension-steps { display: flex; flex-wrap: wrap; gap: 8px 30px; padding-left: 22px; color: var(--muted); }
+.extension-steps [aria-current='step'] { color: var(--accent-text); font-weight: 700; }
+.extension-instruction { display: grid; justify-items: start; gap: 12px; padding: 16px; border-radius: 12px; background: var(--raised); }
+.extension-instruction > svg { color: var(--accent-text); }
+.extension-instruction h3 { margin: 0; letter-spacing: -.025em; }
+.extension-instruction ol { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.55; }
+.extension-instruction li + li { margin-top: 5px; }
+.extension-flow-footer { justify-content: space-between; margin: 15px 0 0; }
+.extension-advanced summary { cursor: pointer; font-weight: 720; }
+.extension-advanced[open] summary { margin-bottom: 12px; }
+.extension-guide-dots { display: flex; gap: 5px; justify-content: center; margin: 8px; }
+.extension-guide-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--edge); }
+.extension-guide-dots span[data-current='true'] { background: var(--accent-text); }
+.extension-example { display: flex; gap: 10px; align-items: center; padding: 7px 10px; border: 1px solid var(--edge); border-radius: 7px; }
+.extension-toggle-example { width: 26px; height: 14px; border-radius: 8px; background: var(--accent); border: 2px solid var(--accent); }
+.extension-toggle-example::after { content: ''; display: block; width: 10px; height: 10px; margin-left: auto; background: white; border-radius: 50%; }
+.extension-code { display: block; margin-top: 8px; font: 700 28px/1.4 monospace; letter-spacing: .18em; color: var(--accent-text); }
+.extensions-page .extension-warning { color: color-mix(in srgb, var(--asset-warning) 55%, var(--ink)); }
+.desktop-content > .extensions-page { animation: extension-enter .18s ease-out; }
+.desktop-rail button[aria-current='page'] { transition: background-color .18s ease, border-color .18s ease; }
+@keyframes extension-ready { from { transform: scale(.5); } to { transform: scale(1); } }
+@keyframes extension-enter { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .desktop-content > .extensions-page, .extension-chip[data-ready='true']::before { animation: none; }
+  .desktop-rail button[aria-current='page'] { transition: none; }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "avid-verification",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint web/src web/vite.config.ts extension/src extension/build.mjs word-addin/public word-addin/server.mjs word-addin/test scripts/browser_smoke.mjs",
+    "check:word": "tsc --noEmit -p word-addin/tsconfig.json",
+    "test:browser": "node scripts/browser_smoke.mjs",
+    "dist": "npm --prefix extension run build && npm --prefix desktop run dist"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.62.1",
+    "@types/node": "22.20.7",
+    "@types/office-js": "1.0.618",
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "10.16.0",
+    "globals": "16.5.0",
+    "typescript": "5.9.3"
+  }
+}

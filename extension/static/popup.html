@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avid</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/48.png" width="36" height="36" alt="" />
+        <h1>Avid</h1>
+      </header>
+
+      <details id="autofill">
+        <summary>Autofill</summary>
+        <p class="help" id="autofill-site"></p>
+        <label class="autofill-select" hidden>Preset<select id="autofill-preset"></select></label>
+        <label class="autofill-select" hidden>Form<select id="autofill-group"></select></label>
+        <div id="autofill-matches"></div>
+        <p id="autofill-status" class="help" role="status">Open a form to preview matching fields.</p>
+        <div class="autofill-actions">
+          <button type="button" id="autofill-fill" class="primary" disabled>Fill selected</button>
+          <button type="button" id="autofill-rescan">Scan again</button>
+          <button type="button" id="autofill-undo" hidden>Undo fill</button>
+        </div>
+      </details>
+
+      <div class="backend">
+        <div class="connection-status" role="status">
+          <span id="status-dot" data-status="checking" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-8" /></svg></span>
+          <strong id="status">Checking Avid…</strong>
+        </div>
+        <p id="state-help" class="help"></p>
+        <button id="refresh" class="primary" type="button" hidden></button>
+      </div>
+
+      <section class="settings" aria-label="Proofreading settings">
+        <label class="row"><span>Enable Avid</span><input type="checkbox" id="enabled" role="switch" disabled /></label>
+        <label class="row site">
+          <span>Check this site<small id="site-name">Site controls unavailable</small></span>
+          <input type="checkbox" id="site-enabled" role="switch" disabled />
+        </label>
+        <label class="language" for="language">
+          <span>English variant</span>
+          <span class="select">
+            <select id="language" disabled>
+              <option value="en-US">English (US)</option>
+              <option value="en-GB">English (UK)</option>
+              <option value="en-IN">English (India)</option>
+            </select>
+          </span>
+        </label>
+      </section>
+
+      <p id="status-help" class="help" hidden></p>
+      <details id="connection"><summary>Desktop connection</summary>
+        <p class="help">Open <strong>Extensions</strong> in Avid and generate a pairing code.</p>
+        <form id="pair-form">
+          <label class="row"><span>Pairing code</span><input id="pair-code" inputmode="numeric" maxlength="6" autocomplete="off" /></label>
+          <button class="primary" id="pair-extension" type="submit">Pair extension</button>
+        </form>
+        <details class="advanced"><summary>Advanced connection settings</summary>
+          <label class="row"><span>API port</span><input id="api-port" type="number" min="1024" max="65535" placeholder="8000" /></label>
+          <label class="row"><span>API token</span><input id="api-token" type="password" maxlength="43" autocomplete="off" /></label>
+          <button id="save-connection" type="button">Save connection</button>
+        </details>
+      </details>
+      <details id="demo" hidden><summary>Try a sample</summary>
+        <form id="demo-form">
+          <label for="demo-text">Sample text</label>
+          <textarea id="demo-text" rows="2" maxlength="500">Teh dog arrived.</textarea>
+          <button class="primary" id="demo-check" type="submit">Check sample</button>
+          <p id="demo-result" class="help" role="status"></p>
+        </form>
+      </details>
+    </main>
+  </body>
+</html>

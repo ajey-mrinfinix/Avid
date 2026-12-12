@@ -1,0 +1,12 @@
+{
+  "name": "avid-browser-extension",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc --noEmit && node build.mjs" },
+  "devDependencies": {
+    "@types/chrome": "^0.1.21",
+    "esbuild": "^0.27.0",
+    "typescript": "^5.9.0"
+  }
+}

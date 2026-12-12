@@ -1,0 +1,161 @@
+:root { --motion-fast: 120ms; --motion-base: 200ms; --motion-slow: 320ms; --motion-page: 400ms; --motion-out: cubic-bezier(.16,1,.3,1); }
+
+@keyframes motion-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes motion-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes motion-pulse { 50% { opacity: .45; } }
+@keyframes motion-ring { from { opacity: .5; transform: scale(.65); } to { opacity: 0; transform: scale(1.8); } }
+@keyframes motion-bounce { 50% { transform: scale(1.16); } }
+@keyframes motion-flash { from { opacity: .44; } to { opacity: 0; } }
+@keyframes motion-shimmer { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes motion-shake { 27% { transform: translateX(-3px); } 65% { transform: translateX(3px); } }
+@keyframes motion-float { 50% { transform: translateY(-6px); } }
+@keyframes motion-flip { from { opacity: 0; transform: perspective(110px) rotateX(-58deg); } }
+@keyframes motion-drain { to { transform: scaleX(0); } }
+
+.motion-gauge { flex: none; vertical-align: middle; }
+.motion-gauge circle { fill: none; stroke: var(--edge); stroke-width: 3; }
+.motion-gauge circle + circle { stroke: var(--accent-text); stroke-linecap: round; }
+.setup-progress-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin-block-end: 12px; }
+.setup-progress-summary h2, .setup-progress-summary p { margin: 0 0 6px; }
+.setup-progress-ring { position: relative; display: grid; place-items: center; width: 78px; height: 78px; color: var(--accent-text); }
+.setup-progress-ring strong { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-variant-numeric: tabular-nums; }
+.setup-progress-summary[data-complete] { --accent-text: var(--success); }
+[data-motion='full'] .setup-progress-summary[data-complete] .setup-progress-ring::after {
+  position: absolute; inset: 8px; border: 2px solid currentColor; border-radius: 50%; content: '';
+  pointer-events: none; animation: motion-ring .65s ease-out both;
+}
+.motion-sparkline { display: block; width: 100%; height: 25px; margin-top: 6px; }
+.motion-sparkline path { fill: none; stroke: var(--accent-text); stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
+.motion-drawn-check { fill: none; stroke: var(--asset-success); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.motion-meter-track { display: block; height: 5px; overflow: hidden; border-radius: 7px; background: var(--edge); }
+.motion-meter-track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform-origin: left; }
+.motion-skeletons { display: grid; gap: 12px; padding: 20px; }
+.motion-skeleton { position: relative; overflow: hidden; height: 22px; border-radius: 8px; background: var(--raised); }
+.motion-skeleton:first-child { height: 60px; }
+.motion-skeleton::before, .motion-check-line::before {
+  position: absolute; inset: 0; width: 42%; content: ''; background: linear-gradient(90deg, transparent, var(--accent-text), transparent);
+  opacity: .25; animation: motion-shimmer 1.5s linear infinite;
+}
+.motion-check-line { position: relative; width: 100%; height: 2px; margin-bottom: -2px; overflow: hidden; color: var(--accent); pointer-events: none; }
+.motion-check-dot { display: inline-block; width: 7px; height: 7px; color: var(--accent-text); border-radius: 50%; background: currentColor; animation: motion-pulse 1.3s ease-in-out infinite; }
+.motion-issue-fresh { position: relative; }
+.motion-issue-fresh::after {
+  position: absolute; inset: auto 0 -2px; height: 2px; border-radius: 4px; content: ''; background: var(--issue-color);
+  transform: scaleX(0); transform-origin: left; animation: motion-underline var(--motion-base) var(--motion-out); pointer-events: none;
+}
+@keyframes motion-underline { 60% { opacity: .7; transform: scaleX(1); } to { opacity: 0; transform: scaleX(1); } }
+.motion-accepted { position: relative; isolation: isolate; }
+.motion-accepted::before {
+  position: absolute; z-index: -1; inset: 0 -2px; border-radius: 3px; content: ''; background: var(--asset-success);
+  animation: motion-flash 600ms ease-out both; pointer-events: none;
+}
+.motion-count { animation: motion-bounce var(--motion-slow) var(--motion-out); }
+.motion-tone { animation: motion-enter var(--motion-base) var(--motion-out); }
+.motion-stream::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: text-bottom; background: var(--accent-text); animation: motion-pulse .8s steps(2, end) infinite; }
+.motion-all-clear { display: grid; place-items: center; margin: 0; }
+.motion-all-clear svg { filter: drop-shadow(0 0 6px var(--asset-success)); }
+.variant { transition: transform 140ms ease-out, opacity 140ms ease-out; }
+.variant[data-rewrite-choice='chosen'] { transform: scale(1.02); }
+.variant[data-rewrite-choice='other'] { opacity: .18; }
+.motion-menu-items > button { animation: motion-fade 120ms both; }
+.motion-menu-items > button:nth-child(2) { animation-delay: 20ms; }
+.motion-menu-items > button:nth-child(3) { animation-delay: 40ms; }
+.motion-menu-items > button:nth-child(4) { animation-delay: 60ms; }
+.motion-menu-items > button:nth-child(5) { animation-delay: 80ms; }
+.motion-menu-items > button:nth-child(6) { animation-delay: 100ms; }
+.motion-menu-items > button:nth-child(n+7) { animation-delay: 120ms; }
+.motion-toast-progress { position: absolute; inset: auto 8px 0; height: 2px; border-radius: 4px; background: var(--accent); transform-origin: left; animation: motion-drain 5s linear both; }
+.desktop-toast, .toast { touch-action: pan-y; }
+.desktop-rail button { position: relative; isolation: isolate; }
+.desktop-rail button .motion-indicator { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent-soft); }
+.desktop-rail button[aria-current='page']:has(.motion-indicator) { background: transparent; }
+.motion-rail-toggle { min-height: 28px !important; }
+.desktop-layout[data-narrow='true'] { grid-template-columns: 54px minmax(0, 1fr); }
+.desktop-layout[data-narrow='true'] .desktop-rail button span:not(.motion-indicator) { display: none; }
+.desktop-layout[data-narrow='true'] .desktop-mark { width: 32px; height: 32px; }
+.motion-nav-label { animation: motion-fade var(--motion-fast) ease both; }
+.motion-metric-heading { display: flex; align-items: center; justify-content: space-between; }
+.asset-service::before { content: ''; width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+.asset-service[data-status='ready']::before { animation: motion-pulse 2.8s ease-in-out infinite; }
+.asset-service:is([data-status='starting'],[data-status='retrying'])::before { color: var(--asset-warning); animation: motion-pulse 1.1s linear infinite; }
+.asset-service[data-status='error']::before, .asset-step-status[data-state='error'], .motion-shake { animation: motion-shake var(--motion-slow) ease-out; }
+.motion-log-line { display: block; animation: motion-enter var(--motion-base) var(--motion-out); }
+.motion-panel-indicator { display: block; position: absolute; inset: auto 12px 1px; height: 2px; border-radius: 3px; background: var(--accent-text); }
+.panel-tabs button { position: relative; }
+.motion-button, .desktop-page button, .button { transition: transform var(--motion-fast) var(--motion-out); }
+.motion-button:hover:enabled, .desktop-page button:hover:enabled, .button:hover:enabled { transform: translateY(-1px); }
+.motion-button:active:enabled, .desktop-page button:active:enabled, .button:active:enabled { transform: scale(.97); }
+.desktop-metrics article { transition: transform var(--motion-base) var(--motion-out); }
+.desktop-metrics article:hover { transform: translateY(-2px); }
+.motion-theme-icon { display: inline-flex; animation: motion-rotate var(--motion-slow) var(--motion-out); }
+@keyframes motion-rotate { from { transform: rotate(-55deg) scale(.8); opacity: 0; } }
+.motion-drop-active { outline: 2px dashed var(--accent-text); outline-offset: 3px; animation: motion-pulse .8s ease-in-out infinite; }
+.motion-switch { position: relative; appearance: none; width: 28px; height: 16px; border: 1px solid var(--edge); border-radius: 10px; background: var(--raised); vertical-align: middle; }
+.motion-switch::after { position: absolute; content: ''; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--muted);
+  transition: transform var(--motion-slow) cubic-bezier(.22,1.42,.43,1); }
+.motion-switch:checked::after { transform: translateX(12px); background: var(--accent); }
+.desktop-app input[type='checkbox']:not(.motion-switch) {
+  appearance: none; display: inline-grid; place-items: center; flex: none; width: 15px; height: 15px;
+  border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); vertical-align: middle;
+}
+.desktop-app input[type='checkbox']:not(.motion-switch):checked { background: var(--accent); border-color: var(--accent); }
+.desktop-app input[type='checkbox']:not(.motion-switch):checked::after {
+  content: ''; width: 7px; height: 4px; transform: rotate(-45deg); transform-origin: left bottom;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff; animation: motion-tick var(--motion-fast) ease-out both;
+}
+@keyframes motion-tick { from { transform: rotate(-45deg) scaleX(0); opacity: 0; } }
+[data-motion='reduced'] .desktop-app input[type='checkbox']:checked::after { animation: none; }
+.motion-pair-digit { display: inline-block; animation: motion-flip var(--motion-slow) var(--motion-out) both; }
+.motion-extension-cards > section { animation: motion-enter var(--motion-base) var(--motion-out) both; }
+.motion-extension-cards > section:nth-child(2) { animation-delay: 80ms; }
+.motion-extension-cards > section:nth-child(3) { animation-delay: 160ms; }
+.extension-chip[data-ready='true']::before { animation: motion-pulse 2.6s ease-in-out infinite; }
+.extension-chip[data-update='true']::before { animation: motion-bounce .55s ease-out; }
+.motion-token-reveal { animation: motion-fade 170ms ease-out; }
+.motion-scramble { animation: motion-flip var(--motion-slow) steps(2,end) both; color: var(--accent-text); }
+.desktop-progress .motion-download { grid-column: 1/-1; display: grid; align-items: center; border-radius: 7px; overflow: hidden; }
+.motion-download > * { grid-area: 1/1; }
+.motion-download .asset-shimmer { opacity: .5; background: transparent; }
+.motion-disk[data-low='true'] { --accent: var(--asset-warning); }
+.motion-step-active svg { animation: motion-bounce var(--motion-slow) var(--motion-out); }
+.motion-setup-checklist > label { animation: motion-enter var(--motion-base) var(--motion-out) both; }
+.motion-setup-checklist > label:nth-of-type(2) { animation-delay: 35ms; }
+.motion-setup-checklist > label:nth-of-type(3) { animation-delay: 70ms; }
+.motion-setup-checklist > label:nth-of-type(4) { animation-delay: 105ms; }
+.motion-setup-checklist > label:nth-of-type(n+5) { animation-delay: 140ms; }
+.motion-heartbeat { position: relative; }
+.motion-heartbeat > span { display: inline-block; position: absolute; left: 4px; top: 26%; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--asset-success); animation: motion-ring .7s ease-out both; pointer-events: none; }
+.motion-form-ok { animation: motion-flash .4s ease-out; }
+.motion-latency[data-slow='true'] { color: var(--asset-error); animation: motion-pulse var(--motion-slow) ease-out; }
+.motion-latency[data-slow='false'] { animation: motion-pulse var(--motion-base) ease-out; }
+.motion-tooltip-target { position: relative; }
+.motion-tooltip-target::after {
+  content: attr(data-tooltip); position: absolute; z-index: 25; left: 100%; top: 50%; margin-left: 6px; opacity: 0;
+  pointer-events: none; white-space: nowrap; padding: 4px 8px; border-radius: 5px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--edge); transition: opacity var(--motion-fast) ease; transform: translateY(-50%);
+}
+.motion-tooltip-target:is(:hover,:focus-visible)::after { opacity: 1; transition-delay: 400ms; }
+.motion-lab { max-width: 960px; margin: auto; padding: 28px 22px 45px; }
+.startup-preview { width: min(520px, 100%); height: 360px; margin: 22px 0 8px; }
+.motion-lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.motion-lab-grid section { padding: 12px; border: 1px solid var(--asset-border); background: var(--asset-surface); color: var(--asset-text); border-radius: 10px; }
+.motion-lab-grid section > div { margin: 8px 0; }
+[data-motion='full'] .asset-empty > svg { animation: motion-float 3s ease-in-out infinite; }
+[data-motion='full'] .rewrite-dialog[open], [data-motion='full'] .extension-dialog[open] { animation: motion-enter var(--motion-base) var(--motion-out); }
+[data-motion='full'] :is(.rewrite-dialog,.extension-dialog)[open]::backdrop { animation: motion-fade var(--motion-base) ease; }
+[data-motion='reduced'] :is(.rewrite-dialog,.extension-dialog)[open] { animation: motion-fade var(--motion-fast) ease; }
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { animation: none !important; transition: none !important; }
+[data-motion='reduced'] :is(.asset-spinner,.asset-shimmer > span,.asset-all-set .asset-rays,.asset-all-set .asset-check,
+  .motion-issue-fresh,.motion-count,.motion-stream,.motion-theme-icon,.motion-gauge,.motion-switch,.asset-step-status,.asset-service,
+  .motion-pair-digit,.motion-heartbeat,.motion-toast-progress,.motion-skeleton,.motion-check-line,.motion-drop-active,.motion-shake,
+  .motion-latency,.extension-chip) { animation: none !important; transition: none !important; }
+[data-motion='reduced'] :is(.motion-issue-fresh,.motion-stream,.motion-skeleton,.motion-check-line,.asset-service,.motion-switch,
+  .extension-chip)::before, [data-motion='reduced'] :is(.motion-issue-fresh,.motion-stream,.motion-switch,.extension-chip)::after {
+  animation: none !important; transition: none !important;
+}
+[data-motion='reduced'] :is(.motion-button,.desktop-page button,.button,.desktop-metrics article):is(:hover,:active),
+[data-motion='off'] :is(.motion-button,.desktop-page button,.button,.desktop-metrics article):is(:hover,:active) { transform: none; }
+[data-motion='reduced'] :is(.motion-tone,.motion-log-line) { animation: motion-fade var(--motion-fast) ease both; }
+[data-motion='reduced'] :is(.motion-setup-checklist > label,.motion-nav-label) { animation: motion-fade var(--motion-fast) ease both; }
+[data-motion='reduced'] .motion-extension-cards > section { animation: motion-fade var(--motion-fast) ease both; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 250ms; }

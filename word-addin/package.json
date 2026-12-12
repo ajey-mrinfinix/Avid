@@ -1,0 +1,22 @@
+{
+  "name": "avid-word-addin",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "office-addin-debugging start manifest.xml desktop --app word --dev-server-port 3010 --no-live-reload --no-debug",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "dev-server": "node server.mjs",
+    "build": "node --check server.mjs && node --check public/task-pane.mjs && node --check public/word-ranges.mjs",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "office-addin-debugging": "7.0.1",
+    "office-addin-dev-certs": "3.0.1",
+    "office-addin-manifest": "3.0.1"
+  }
+}
