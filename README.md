@@ -30,6 +30,12 @@ To change profiles or repair the installation, open **Settings → Resources**. 
 - **Chrome, Edge, Brave, or Vivaldi.** Open **Extensions → Install extension** in Avid and follow the walkthrough. Choose **Pair extension** and enter the code in the browser’s Avid popup. Once connected, type in a supported field and click an underline or open **Review**. [Browser setup guide](EXTENSIONS.md#chrome-edge-brave-and-vivaldi)
 - **Microsoft Word for Windows.** Open **Extensions → Set up add-in** and follow the walkthrough. In Word, open Avid from **Home → Add-ins** and choose **Check document** or **Check selection**. [Word setup guide](EXTENSIONS.md#word-for-windows)
 
+### Fill forms with saved presets
+
+1. In the desktop app, open **Extensions → Autofill presets → Manage presets** and save a preset with details such as your name, email, or address.
+2. On a supported form, open the paired browser extension and select **Autofill**. Choose a preset and review the matched fields.
+3. Select **Fill selected**. Avid skips fields that already have a value. Use **Undo fill** on the same page to reverse the fill. [Autofill guide](EXTENSIONS.md#autofill-forms)
+
 ## Updates and help
 
 - Enable **Allow update checks** in **Settings → General**, then choose **Check for updates**. Download new installers from [GitHub Releases](https://github.com/ajey-mrinfinix/Avid/releases). [Subscribe to release updates](https://github.com/ajey-mrinfinix/Avid/releases.atom)
