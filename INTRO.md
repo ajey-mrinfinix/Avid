@@ -26,4 +26,4 @@ Regenerate the bundled score with `npm --prefix desktop run intro:score` using N
 
 `node scripts/intro_smoke.mjs` records frames at 1, 7, 13, 18, 22, 27, and 30 seconds. The test checks that the revealed logo matches the original SVG byte for byte, all five effects fire, and the 30-second track starts automatically and follows skip, mute, and replay. Set `AVID_INTRO_PACKAGED` to test a packaged executable and `AVID_TEST_SOUNDTRACK` to its custom audio path when applicable.
 
-The measured 30-second lab run delivered 1,794 frames at **59.8 fps**, with **20.9 ms p95 frame interval** and **4.8 ms p95 render work**. The [intro screenshot](docs/images/intro.png) shows the title card.
+The measured 30-second lab run delivered 1,794 frames at **59.8 fps**, with **20.9 ms p95 frame interval** and **4.8 ms p95 render work**. The smoke test writes the title-card capture to `artifacts/screenshots/intro-27s.png`.

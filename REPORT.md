@@ -89,7 +89,7 @@ The desktop keeps proofreading on loopback and does not write document content t
 4. For Word, use **Prepare Word add-in** in Settings and leave Avid open. In Word desktop's trusted add-in catalog, sideload the selected `manifest.xml`, then run the native editing checks below. Word versions that require a shared catalog can use **File → Options → Trust Center → Trust Center Settings → Trusted Add-in Catalogs**. Add the network-share URL for a folder containing the manifest, select **Show in Menu**, restart Word, and choose Avid from **Add-ins → Shared Folder**.
 5. On a test Windows profile, check the unsigned installer's behavior with Windows Defender and SmartScreen. Uninstall twice with separate test installations. Select **No** once to keep `%APPDATA%\WritingAssistant`, and select **Yes** once to remove it. Models stored on a separate drive should remain.
 
-The [desktop README section](README.md#windows-desktop-installation) gives the exact installer build commands, data location and development signing options.
+The [desktop installation guide](README.md#windows-desktop-installation) covers installer setup and choosing a model location.
 
 ## Model optimization follow-up
 
