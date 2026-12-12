@@ -1,7 +1,7 @@
 {
   "name": "avid-desktop",
   "productName": "Avid Writing Assistant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A local writing assistant for Windows",
   "author": "Avid",
   "private": true,

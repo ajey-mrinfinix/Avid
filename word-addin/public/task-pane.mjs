@@ -24,7 +24,8 @@ let ready = false
 let working = false
 let generation = null
 let managed = false
-let token = localStorage.getItem(tokenKey) || ''
+let token = ''
+try { token = localStorage.getItem(tokenKey) || '' } catch { /* Some Word webviews block local storage. */ }
 let preferences = { underlines: true, rewrite: true, tone: false, auto_check: false, language: null, goals: null }
 let autoTimer = 0
 
@@ -243,7 +244,7 @@ connectionForm.addEventListener('submit', event => {
     token = tokenInput.value.trim()
     try {
       await heartbeat()
-      localStorage.setItem(tokenKey, token)
+      try { localStorage.setItem(tokenKey, token) } catch { /* Use the token in memory for this session. */ }
       tokenInput.value = ''
       tell('Connected to Avid.')
     } catch (error) { token = old; throw error }
@@ -257,40 +258,33 @@ language.addEventListener('change', () => {
   }
 })
 
-if (!globalThis.Office) {
-  tell('Microsoft Office.js could not load. Check your connection and reopen the Avid pane.')
-} else {
-  const officeTimer = window.setTimeout(() => {
-    tell('Word opened the Avid page, but Office.js has not connected. Close the Avid pane and open it again from Home.')
-  }, 12_000)
-  Office.onReady(async ({ host }) => {
-    window.clearTimeout(officeTimer)
-    if (host !== Office.HostType.Word || !Office.context.requirements.isSetSupported('WordApi', '1.3')) {
-      tell('Open this task pane in a supported Microsoft Word desktop app.')
-      return
-    }
+Office.onReady(async ({ host }) => {
+  document.dispatchEvent(new Event('avid:word-started'))
+  if (host !== Office.HostType.Word || !Office.context.requirements.isSetSupported('WordApi', '1.3')) {
+    tell('This pane requires a Word desktop build that supports Word API 1.3. Check for Office updates and reopen Word.')
+    return
+  }
+  const savedLanguage = Office.context.document.settings.get('avid.language')
+  if (['en-US', 'en-GB', 'en-IN'].includes(savedLanguage)) language.value = savedLanguage
+  try {
+    const health = await fetch('/api/health', { redirect: 'error', signal: AbortSignal.timeout(4500) })
+    managed = health.headers.get('X-Avid-Managed') === '1'
+    connectionForm.hidden = !managed
     ready = true
-    const savedLanguage = Office.context.document.settings.get('avid.language')
-    if (['en-US', 'en-GB', 'en-IN'].includes(savedLanguage)) language.value = savedLanguage
     controls()
-    try {
-      const health = await api('health', undefined, AbortSignal.timeout(4500))
-      managed = health.headers.get('X-Avid-Managed') === '1'
-      connectionForm.hidden = !managed
-      controls()
-      if (managed && !token) { tell('Paste your desktop API token to connect.'); }
-      else {
-        await heartbeat()
-        if (!working && !scope) tell('Ready to check your writing.')
-      }
-    } catch {
-      if (!working && !scope) tell(managed ? 'Reconnect using the API token in Avid Extensions.' : 'Start Avid to connect the local writing service.')
+    if (!health.ok) tell('Start the local writing service in Avid, then reopen this pane.')
+    else if (managed && !token) tell('Paste your desktop API token to connect.')
+    else {
+      await heartbeat()
+      if (!working && !scope) tell('Ready to check your writing.')
     }
-    window.setInterval(() => void heartbeat().catch(() => {}), 60_000)
-    Office.context.document.addHandlerAsync(Office.EventType.DocumentSelectionChanged, () => {
-      window.clearTimeout(autoTimer)
-      if (!preferences.auto_check || !token || document.hidden) return
-      autoTimer = window.setTimeout(() => { if (!working && !generation) void runCheck(false) }, 1600)
-    })
+  } catch {
+    if (!working && !scope) tell(managed ? 'Reconnect using the API token in Avid Extensions.' : 'Start Avid and reopen the Word pane.')
+  }
+  window.setInterval(() => void heartbeat().catch(() => {}), 60_000)
+  Office.context.document.addHandlerAsync(Office.EventType.DocumentSelectionChanged, () => {
+    window.clearTimeout(autoTimer)
+    if (!preferences.auto_check || !token || document.hidden) return
+    autoTimer = window.setTimeout(() => { if (!working && !generation) void runCheck(false) }, 1600)
   })
-}
+})

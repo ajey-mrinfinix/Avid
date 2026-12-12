@@ -17,6 +17,11 @@ test('serves the Word task pane with Office host metadata in the URL', async () 
   assert.match(page.headers['Content-Type'], /^text\/html/)
   assert.equal(page.headers['X-Avid-Word-Api-Port'], String(Number(process.env.AVID_API_PORT ?? 8000)))
   assert.match(page.body, /<title>Avid for Word<\/title>/)
+  assert.match(page.body, /src="\.\/task-pane-start\.js"/)
+  assert.equal(page.headers['Cache-Control'], 'no-store')
+  const startup = await request('/task-pane-start.js')
+  assert.equal(startup.status, 200)
+  assert.match(startup.headers['Content-Type'], /^text\/javascript/)
 })
 
 test('returns 404 for unknown pages and query strings on local API endpoints', async () => {

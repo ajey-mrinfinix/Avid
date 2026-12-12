@@ -1,10 +1,11 @@
-import { deepEqual, equal, ok, rejects } from 'node:assert/strict'
+import { deepEqual, equal, ok, rejects, throws } from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, rmdir, stat, utimes, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { extensionVersion, syncBrowserExtension } from '../browser-extension'
+import { localCatalogPath } from '../catalog'
 import { download } from '../download'
 import { ManagedService, ServiceLog } from '../services'
 import { SettingsStore, preferences } from '../settings'
@@ -14,6 +15,22 @@ async function temporary(): Promise<string> { return mkdtemp(join(tmpdir(), 'avi
 async function tidy(root: string): Promise<void> {
   if (dirname(root) === tmpdir()) await rm(root, { recursive: true, force: true })
 }
+
+test('accepts copied local Word catalog paths and rejects paths outside this computer', () => {
+  const share = '\\\\MY-PC\\word-catalog'
+  equal(localCatalogPath(share, 'MY-PC'), share)
+  equal(localCatalogPath(' "MY-PC/word-catalog/" ', 'MY-PC'), share)
+  equal(localCatalogPath('//localhost/word-catalog', 'MY-PC'), '\\\\localhost\\word-catalog')
+  equal(localCatalogPath('word-catalog (file://MY-PC/Users/Test%20User/word-catalog)', 'MY-PC'),
+    '\\\\MY-PC\\Users\\Test User\\word-catalog')
+  equal(localCatalogPath('file://localhost/word-catalog', 'MY-PC'), '\\\\localhost\\word-catalog')
+  throws(() => localCatalogPath('\\\\OTHER-PC\\word-catalog', 'MY-PC'), /different computer/)
+  throws(() => localCatalogPath('word-catalog (file://OTHER-PC/word-catalog)', 'MY-PC'), /different computer/)
+  throws(() => localCatalogPath('C:\\word-catalog', 'MY-PC'), /Sharing tab/)
+  throws(() => localCatalogPath('file:///C:/word-catalog', 'MY-PC'), /Sharing tab/)
+  throws(() => localCatalogPath('\\\\localhost\\word-catalog\\..', 'MY-PC'), /shared folder path/)
+  throws(() => localCatalogPath('file://localhost/word-catalog/%2e%2e', 'MY-PC'), /shared folder path/)
+})
 
 test('updates an already prepared extension and keeps a newer local version', async () => {
   const root = await temporary()

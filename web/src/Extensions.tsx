@@ -86,6 +86,7 @@ export function Extensions({ port, savePort, action, notify }: {
   const [modal, setModal] = useState<'browser' | 'word' | 'pair' | null>(null)
   const [step, setStep] = useState(0)
   const [share, setShare] = useState('')
+  const [shareError, setShareError] = useState('')
   const [domain, setDomain] = useState('')
   const [portDraft, setPortDraft] = useState('')
   const [manualOrigin, setManualOrigin] = useState('')
@@ -148,7 +149,7 @@ export function Extensions({ port, savePort, action, notify }: {
   const wordStatus = wordLive ? 'Connected' : !wordInfo?.staged ? 'Not set up' : !wordInfo.trusted ? 'Certificate missing'
     : seenWord ? 'Sideloaded' : wordInfo.registered ? 'Catalog registered' : 'Ready to sideload'
   const url = `http://127.0.0.1:${port}`
-  const open = (name: typeof modal) => { setStep(0); setModal(name) }
+  const open = (name: typeof modal) => { setStep(0); setShareError(''); setModal(name) }
   const generatePairing = async () => {
     await action('prepare-pairing')
     setPair(await integration<Pairing>('pair/start', 'POST', {}))
@@ -358,13 +359,28 @@ export function Extensions({ port, savePort, action, notify }: {
         <button disabled={busy || !online} onClick={() => void run(async () => { if (await action('word-certificate')) { await readNative(); setStep(1) } })}>Generate and trust certificate</button></div>}
       {step === 1 && <div className="extension-instruction"><setupIcons.Download size={34} /><h3>Share the Avid folder with yourself</h3>
         <ol><li>Click <strong>Open manifest folder</strong>.</li><li>In Explorer, right-click the <strong>word-catalog</strong> folder and open <strong>Properties → Sharing → Share</strong>.</li>
-          <li>Share it only with your Windows account. Copy the network path Windows displays. You’ll paste it in the next step.</li></ol>
+          <li>Share it only with your Windows account. Copy <strong>Network Path</strong> from the folder’s Sharing tab.</li></ol>
         <button onClick={() => void run(async () => { await action('open-word'); await readNative() })}>Open manifest folder</button></div>}
       {step === 2 && <form className="extension-instruction" onSubmit={event => {
-        event.preventDefault(); void run(async () => { if (await action('word-register', share)) { await readNative(); setStep(3) } })
+        event.preventDefault()
+        void run(async () => {
+          setShareError('')
+          try {
+            if (await action('word-register', share)) { await readNative(); setStep(3) }
+          } catch (error) {
+            setShareError(error instanceof Error
+              ? error.message.replace(/^Error invoking remote method '[^']+': Error: /, '') : String(error))
+          }
+        })
       }}>
-        <h3>Tell Word where to find Avid</h3><p>Close Word, paste the network path from the previous step, and confirm registration.</p>
-        <label>Local share path <input required value={share} onChange={event => setShare(event.target.value)} placeholder="\\localhost\AvidCatalog" /></label>
+        <h3>Tell Word where to find Avid</h3>
+        <p id="word-share-example">Close Word and paste what Windows copied from the Sharing tab. You can also enter a path such as <code>\\localhost\word-catalog</code>.</p>
+        <label className="extension-catalog-path">Network Path
+          <input required maxLength={1024} spellCheck={false} value={share} aria-invalid={Boolean(shareError)}
+            aria-describedby={shareError ? 'word-share-example word-share-error' : 'word-share-example'}
+            onChange={event => { setShare(event.target.value); setShareError('') }} />
+        </label>
+        {shareError && <p id="word-share-error" className="extension-warning" role="alert">{shareError}</p>}
         <button disabled={busy}>Register catalog</button>
       </form>}
       {step === 3 && <div className="extension-instruction"><setupIcons.Done size={34} /><h3>Add Avid in Word and connect</h3>

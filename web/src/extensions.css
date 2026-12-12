@@ -26,6 +26,8 @@
 .extension-instruction h3 { margin: 0; letter-spacing: -.025em; }
 .extension-instruction ol { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.55; }
 .extension-instruction li + li { margin-top: 5px; }
+.extension-catalog-path { width: 100%; display: grid; gap: 6px; }
+.extension-catalog-path input { width: 100%; }
 .extension-flow-footer { justify-content: space-between; margin: 15px 0 0; }
 .extension-advanced summary { cursor: pointer; font-weight: 720; }
 .extension-advanced[open] summary { margin-bottom: 12px; }

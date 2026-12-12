@@ -616,10 +616,9 @@ function registerIpc(): void {
         shell.showItemInFolder(await catalog.stage())
         break
       case 'word-register':
-        if (typeof value !== 'string' || value.length > 260) throw new Error('Enter the local shared folder path.')
-        if (!await approved('Trust the local Word add-in catalog', 'This registers the specified local share in your current Windows account’s Office add-in catalog.')) return false
-        await catalog.register(value)
-        return true
+        if (typeof value !== 'string' || value.length > 1024) throw new Error('Enter the local shared folder path.')
+        return catalog.register(value, () => approved('Trust the local Word add-in catalog',
+          'This registers the specified local share in your current Windows account’s Office add-in catalog.'))
       case 'word-remove':
         if (!await approved('Remove Avid’s Word registration', 'This removes the catalog entry, Avid’s staged manifest, its local certificate, and the API origin. Close Word first.')) return false
         await integrationRequest('status', 'PUT', { remove_origin: wordOrigin })

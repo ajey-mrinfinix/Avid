@@ -13,6 +13,7 @@ const assets = new Map([
   ['/', ['public/index.html', 'text/html; charset=utf-8']],
   ['/support', ['public/support.html', 'text/html; charset=utf-8']],
   ['/task-pane.css', ['public/task-pane.css', 'text/css; charset=utf-8']],
+  ['/task-pane-start.js', ['public/task-pane-start.js', 'text/javascript; charset=utf-8']],
   ['/task-pane.mjs', ['public/task-pane.mjs', 'text/javascript; charset=utf-8']],
   ['/word-ranges.mjs', ['public/word-ranges.mjs', 'text/javascript; charset=utf-8']],
   ['/icons/80.png', ['public/icon-80.png', 'image/png']],
@@ -21,8 +22,8 @@ for (const size of [16, 32, 128]) {
   assets.set(`/icons/${size}.png`, [`../extension/static/icons/${size}.png`, 'image/png'])
 }
 
-function problem(response, status, detail) {
-  response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+function problem(response, status, detail, headers = {}) {
+  response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers })
   response.end(JSON.stringify({ detail }))
 }
 
@@ -85,6 +86,7 @@ export async function handle(request, response, config = defaults) {
   const content = await readFile(new URL(file, import.meta.url))
   response.writeHead(200, {
     'Content-Type': contentType,
+    'Cache-Control': 'no-store',
     'X-Avid-Word-Api-Port': String(config.apiPort),
     'Content-Security-Policy': "default-src 'self'; script-src 'self' https://appsforoffice.microsoft.com; object-src 'none'; base-uri 'none'; form-action 'none'",
     'Referrer-Policy': 'no-referrer',
@@ -99,7 +101,8 @@ export function serve(tls, config = defaults) {
       void handle(request, response, config).catch(() => {
         if (response.destroyed) return
         if (response.headersSent) return response.destroy()
-        problem(response, 503, 'The local Avid service is unavailable. Start Avid and try again.')
+        problem(response, 503, 'The local Avid service is unavailable. Start Avid and try again.',
+          request.url === '/api/health' ? { 'X-Avid-Managed': config.managed ? '1' : '0' } : {})
       })
     })
     server.once('error', error => {

@@ -11,6 +11,35 @@ const catalogKey = `HKCU\\Software\\Microsoft\\Office\\16.0\\WEF\\TrustedCatalog
 const command = (name: string, args: string[]) => run(name, args, { windowsHide: true, timeout: 15000 })
 const exists = (path: string) => access(path).then(() => true, () => false)
 
+export function localCatalogPath(value: string, computer = hostname()): string {
+  const copied = value.trim().replace(/^"([^"]+)"$/, '$1').trim()
+  const link = /\((file:\/\/[^)\r\n]+)\)$/i.exec(copied)?.[1] ?? copied
+  let path = link.replaceAll('/', '\\')
+  if (/^file:/i.test(link)) {
+    const share = /^file:\/\/([^/\\]+)(\/.+)$/i.exec(link)
+    if (!share) throw new Error('Copy the Network Path from the word-catalog folder’s Sharing tab.')
+    try {
+      path = (share[1] + decodeURIComponent(share[2])).replaceAll('/', '\\')
+    } catch {
+      throw new Error('Windows copied an incomplete folder link. Copy the Network Path again.')
+    }
+  }
+  if (/^[a-z]:/i.test(path)) {
+    throw new Error('Copy the Network Path from the word-catalog folder’s Sharing tab.')
+  }
+  const segments = path.replace(/^\\+|\\+$/g, '').split('\\')
+  const [server, ...folders] = segments
+  if (folders.length === 0 || folders.some(part => !/^[\p{L}\p{N} _.$-]+$/u.test(part) || part === '.' || part === '..')) {
+    throw new Error('Enter the shared folder path, for example \\\\localhost\\word-catalog.')
+  }
+  if (!['localhost', computer.toLowerCase()].includes(server.toLowerCase())) {
+    throw new Error('This path names a different computer. Copy the Network Path from the folder’s Sharing tab on this PC.')
+  }
+  const normalized = '\\\\' + segments.join('\\')
+  if (normalized.length > 260) throw new Error('The shared folder path is too long for Word’s catalog. Use a shorter share name.')
+  return normalized
+}
+
 export class WordCatalog {
   readonly directory: string
   readonly manifest: string
@@ -66,19 +95,18 @@ export class WordCatalog {
     return this.manifest
   }
 
-  async register(share: string) {
-    const segments = share.trim().replace(/\\+$/, '').split('\\')
-    if (segments[0] !== '' || segments[1] !== '' || !['localhost', hostname().toLowerCase()].includes(segments[2]?.toLowerCase())
-        || segments.length < 4 || segments.slice(3).some(part => !/^[\p{L}\p{N} _.$-]+$/u.test(part) || part === '.' || part === '..')) {
-      throw new Error('Share the Avid catalog folder on this PC and enter its local UNC path.')
-    }
+  async register(share: string, confirm: () => Promise<boolean>): Promise<boolean> {
+    const url = localCatalogPath(share)
+    if (!await confirm()) return false
     const manifest = await this.stage()
-    const url = segments.join('\\')
+    const entries = await readdir(url).catch(() => {
+      throw new Error('Windows could not open this share. Open the Network Path in File Explorer to check that the word-catalog folder is shared with your account.')
+    })
     const sharedManifest = join(url, 'Avid-manifest.xml')
     if (!(await readFile(sharedManifest).catch(() => Buffer.alloc(0))).equals(await readFile(manifest))) {
       throw new Error('The share must point to the Avid folder containing Avid-manifest.xml.')
     }
-    if ((await readdir(url)).some(file => file.toLowerCase().endsWith('.xml') && file.toLowerCase() !== 'avid-manifest.xml')) {
+    if (entries.some(file => file.toLowerCase().endsWith('.xml') && file.toLowerCase() !== 'avid-manifest.xml')) {
       throw new Error('Use a dedicated Avid share containing only the Avid add-in manifest.')
     }
     await writeFile(this.record, JSON.stringify({ url }))
@@ -90,6 +118,7 @@ export class WordCatalog {
       await command('reg.exe', ['delete', catalogKey, '/f']).catch(() => {})
       throw error
     }
+    return true
   }
 
   private async removeCertificate(ca: X509Certificate) {

@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Avid for Word</title>
   <link rel="stylesheet" href="./task-pane.css">
-  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
-  <script type="module" src="./task-pane.mjs"></script>
+  <script src="./task-pane-start.js" defer></script>
 </head>
 <body>
   <header class="brand">
@@ -42,7 +41,8 @@
       <button type="button" id="rewrite" disabled>Rewrite selection</button>
       <button type="button" id="cancel" hidden>Cancel generation</button>
     </div>
-    <p id="status" role="status">Waiting for Microsoft Word…</p>
+    <p id="status" role="status">Starting Avid in Word…</p>
+    <p id="startup-help" hidden><a href="./support">Word setup and troubleshooting</a></p>
     <p id="tone" hidden></p>
     <section id="results" aria-label="Avid results"></section>
   </main>

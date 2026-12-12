@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const resources = fileURLToPath(new URL('../desktop/dist/win-unpacked/resources/', import.meta.url))
+const resources = process.env.AVID_WORD_RESOURCES || fileURLToPath(new URL('../desktop/dist/win-unpacked/resources/', import.meta.url))
 const packagePath = join(resources, 'app.asar.unpacked', 'node_modules', 'office-addin-dev-certs')
 const require = createRequire(import.meta.url)
 const certificates = require(packagePath)
@@ -53,6 +53,10 @@ try {
   const pane = await request('/')
   assert.equal(pane.status, 200)
   assert.match(pane.body, /Avid/)
+  assert.match(pane.body, /task-pane-start\.js/)
+  const startup = await request('/task-pane-start.js')
+  assert.equal(startup.status, 200)
+  assert.match(startup.body, /Edge WebView2 Runtime/)
   assert.deepEqual(await request('/api/health'), { status: 200, body: '{"status":"ok"}' })
   const heartbeat = '/api/integrations/heartbeat'
   const payload = '{"integration":"word","version":"1.1.0.0"}'

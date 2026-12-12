@@ -10,7 +10,7 @@
     "start": "office-addin-debugging start manifest.xml desktop --app word --dev-server-port 3010 --no-live-reload --no-debug",
     "stop": "office-addin-debugging stop manifest.xml",
     "dev-server": "node server.mjs",
-    "build": "node --check server.mjs && node --check public/task-pane.mjs && node --check public/word-ranges.mjs",
+    "build": "node --check server.mjs && node --check public/task-pane-start.js && node --check public/task-pane.mjs && node --check public/word-ranges.mjs",
     "validate": "office-addin-manifest validate manifest.xml",
     "test": "node --test"
   },
