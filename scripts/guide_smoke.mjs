@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { _electron as electron, expect } from '@playwright/test'
 
 const project = fileURLToPath(new URL('../', import.meta.url))
+const { version } = JSON.parse(await readFile(join(project, 'desktop', 'package.json'), 'utf8'))
 const parent = join(project, 'artifacts')
 const images = join(project, 'docs', 'images')
 await mkdir(parent, { recursive: true })
@@ -52,7 +53,7 @@ try {
     await guide.getByRole('button', { name: 'Next' }).click()
     await guide.getByRole('button', { name: 'Previous step' }).click()
     if (section === 'About') {
-      await expect(page.getByText('Version 1.7.0 · Light profile')).toBeVisible()
+      await expect(page.getByText(`Version ${version} · Light profile`)).toBeVisible()
       await expect(page.getByRole('button', { name: 'Releases and updates' })).toBeVisible()
       await page.screenshot({ path: join(images, 'about.png') })
     }

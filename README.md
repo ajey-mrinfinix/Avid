@@ -4,6 +4,8 @@ Avid is a writing assistant for Windows. Check spelling, grammar, and style in t
 
 [Download for Windows](https://github.com/ajey-mrinfinix/Avid/releases/latest/download/WritingAssistant-Setup.exe) · [Website and screenshots](https://ajey-mrinfinix.github.io/Avid/) · [Releases](https://github.com/ajey-mrinfinix/Avid/releases)
 
+Avid v1.0 is the first stable release.
+
 ## Windows desktop installation
 
 1. Download and run **WritingAssistant-Setup.exe** on Windows 10 or 11 x64. Choose the app’s installation folder in the installer.
@@ -38,6 +40,7 @@ To change profiles or repair the installation, open **Settings → Resources**. 
 
 ## Updates and help
 
+- If you already installed v1.7.0, run the [v1.0 Windows installer](https://github.com/ajey-mrinfinix/Avid/releases/download/v1.0/WritingAssistant-Setup.exe) manually to switch to the stable release series.
 - Enable **Allow update checks** in **Settings → General**, then choose **Check for updates**. Download new installers from [GitHub Releases](https://github.com/ajey-mrinfinix/Avid/releases). [Subscribe to release updates](https://github.com/ajey-mrinfinix/Avid/releases.atom)
 - If checking is offline, open **Dashboard** and select **Start services**. If setup is incomplete, use **Settings → Resources → Repair or re-download**.
 - If a browser stops connecting after an update, reload Avid on the browser’s extensions page and refresh the writing tab. Use **Pair extension** again if the popup asks you to reconnect.

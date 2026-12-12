@@ -38,8 +38,8 @@ jobs:
       - name: Verify tag and package version
         if: steps.release.outputs.published != 'true'
         run: >-
-          node -e "const tag = process.env.GITHUB_REF_NAME;
-          if (tag !== 'v' + require('./desktop/package.json').version) process.exit(1)"
+          node -e "const tag = process.env.GITHUB_REF_NAME; const version = require('./desktop/package.json').version;
+          if (tag !== 'v' + version && !(tag === 'v1.0' && version === '1.0.0')) process.exit(1)"
       - name: Install locked dependencies
         if: steps.release.outputs.published != 'true'
         run: |
@@ -58,4 +58,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$env:GITHUB_REF_NAME" --verify-tag --generate-notes --title "Avid $env:GITHUB_REF_NAME" desktop/dist/WritingAssistant-Setup.exe desktop/dist/WritingAssistant-Setup.exe.blockmap desktop/dist/latest.yml
+          gh release create "$env:GITHUB_REF_NAME" --verify-tag --generate-notes --latest --title "Avid $env:GITHUB_REF_NAME" desktop/dist/WritingAssistant-Setup.exe desktop/dist/WritingAssistant-Setup.exe.blockmap desktop/dist/latest.yml
